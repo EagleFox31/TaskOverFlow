@@ -84,6 +84,53 @@ Rendre TaskOverFlow déployable comme outil interne Trigenys en corrigeant en pr
 - La commande de seed refuse de s'exécuter en environnement `production`.
 - Aucun compte réel, objectif financier, feuille de route interne ou information personnelle ne se trouve dans les fixtures publiques.
 
+## P2 — Recrutement, intégration et départs
+
+Le produit doit couvrir le renouvellement de l'équipe sans confondre gestion opérationnelle, droits applicatifs et décisions juridiques sur l'actionnariat.
+
+### Recrutement
+
+- [ ] Créer les postes à pourvoir avec intitulé, mission, compétences, priorité, responsable et date cible.
+- [ ] Gérer un pipeline configurable : `SOURCÉ`, `CANDIDATURE`, `PRÉSÉLECTION`, `ENTRETIEN`, `TEST`, `OFFRE`, `RECRUTÉ`, `REFUSÉ`.
+- [ ] Centraliser les fiches candidats, CV, notes, pièces jointes et historique des échanges.
+- [ ] Planifier les entretiens et affecter les évaluateurs.
+- [ ] Utiliser des grilles d'évaluation structurées afin de limiter les décisions arbitraires.
+- [ ] Restreindre les informations candidat aux personnes autorisées.
+- [ ] Définir une durée de conservation et un mécanisme de suppression des données candidat.
+- [ ] Générer une offre ou une décision finale traçable.
+- [ ] Transformer un candidat recruté en membre sans ressaisie complète.
+
+### Onboarding
+
+- [ ] Créer une checklist d'intégration par poste.
+- [ ] Affecter un manager, un mentor, des projets et des objectifs de période d'essai.
+- [ ] Accorder les rôles selon le principe du moindre privilège.
+- [ ] Suivre les accès, équipements, documents, formations et validations nécessaires.
+- [ ] Conserver la date, l'auteur et la justification de chaque attribution de droit.
+
+### Départ, inactivité et remplacement d'un membre clé
+
+- [ ] Prévoir les statuts `ACTIF`, `INACTIF`, `SUSPENDU`, `SORTI` sans supprimer l'historique du membre.
+- [ ] Révoquer immédiatement sessions, invitations, clés et accès d'un membre sorti ou suspendu.
+- [ ] Réattribuer ses tâches, projets, validations, documents et responsabilités à un remplaçant.
+- [ ] Transférer la propriété opérationnelle des ressources sans modifier les traces d'audit historiques.
+- [ ] Créer une checklist d'offboarding : accès, matériel, restitution documentaire, passation et clôture.
+- [ ] Déclencher une alerte lorsqu'un rôle critique n'a plus de titulaire.
+- [ ] Permettre l'ouverture d'un recrutement directement depuis un rôle devenu vacant.
+- [ ] Journaliser chaque décision de suspension, départ et transfert de responsabilité.
+
+> [!NOTE]
+> TaskOverFlow peut gérer les accès, responsabilités et passations. Il ne doit jamais modifier automatiquement les actions, droits de vote ou qualités de fondateur : ces changements relèvent des statuts, pactes, procès-verbaux et décisions juridiques de l'entreprise.
+
+### Critères d'acceptation
+
+- Un recruteur autorisé peut suivre un candidat du besoin jusqu'à l'embauche.
+- Un candidat recruté reçoit uniquement les accès prévus pour son poste.
+- La suspension d'un membre invalide ses accès sans effacer ses contributions passées.
+- Toutes ses responsabilités actives peuvent être identifiées et réaffectées.
+- Un poste critique vacant peut produire une demande de recrutement traçable.
+- Les données candidat ne sont visibles que par les rôles autorisés.
+
 ## P2 — Nettoyage du dépôt
 
 - [ ] Retirer le dossier de projet tiers sans rapport avec TaskOverFlow.
@@ -122,9 +169,10 @@ Rendre TaskOverFlow déployable comme outil interne Trigenys en corrigeant en pr
 2. **RBAC et isolation des données** — rôles, appartenance aux projets, tests d'accès.
 3. **Durcissement de l'authentification** — JWT, cookies, rate limiting, CORS.
 4. **Seed et migrations sûres** — séparation dev/prod et garde-fous.
-5. **Nettoyage du dépôt** — suppression du projet tiers, README, dépendances et métadonnées.
-6. **CI et tests** — contrôles automatiques et protection de branche.
-7. **Staging et production** — secrets gérés, sauvegardes, monitoring et runbook.
+5. **Recrutement et cycle de vie des membres** — pipeline candidat, onboarding, offboarding et remplacement des rôles critiques.
+6. **Nettoyage du dépôt** — suppression du projet tiers, README, dépendances et métadonnées.
+7. **CI et tests** — contrôles automatiques et protection de branche.
+8. **Staging et production** — secrets gérés, sauvegardes, monitoring et runbook.
 
 ## Definition of Done globale
 
@@ -133,6 +181,7 @@ TaskOverFlow pourra être considéré comme prêt pour un déploiement interne l
 - les secrets exposés auront été révoqués et purgés de l'historique ;
 - les permissions seront appliquées et testées côté serveur ;
 - les données seront isolées par équipe/projet ;
+- les recrutements, intégrations, départs et transferts de responsabilités seront traçables ;
 - aucun endpoint de développement dangereux ne sera disponible en production ;
 - les migrations et sauvegardes seront testées ;
 - la CI sera verte et bloquante ;
